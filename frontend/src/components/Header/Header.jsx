@@ -20,6 +20,14 @@ export const Header = ({userName = '', avatarUrl = null}) => {
     // Кнопка «Назад» нужна в открытом чате и на странице профиля.
     const isProfilePage = pathname === '/profile';
     const showBack = Boolean(currentChat) || isProfilePage;
+    // На десктопе «Назад» есть только на профиле: список чатов и открытый чат видны и так.
+    // На мобильной версии в чате и на профиле она показывается.
+    const backClass = isProfilePage
+        ? styles.header__back
+        : `${styles.header__back} ${styles['header__back--mobile-only']}`;
+    const dividerClass = isProfilePage
+        ? styles.header__divider
+        : `${styles.header__divider} ${styles['header__divider--mobile-only']}`;
 
     // Чат открыт по адресу /chat/:id, поэтому возврат — это переход на главную.
     const handleBack = () => navigate('/');
@@ -43,14 +51,14 @@ export const Header = ({userName = '', avatarUrl = null}) => {
                     <>
                         <button
                             type='button'
-                            className={styles.header__back}
+                            className={backClass}
                             onClick={handleBack}
                             aria-label='Назад'
                         >
                             <ArrowLeftIcon className={styles.header__icon} aria-hidden='true' focusable='false'/>
                             <span className={styles['header__back-text']}>Назад</span>
                         </button>
-                        <span className={styles.header__divider} aria-hidden='true'/>
+                        <span className={dividerClass} aria-hidden='true'/>
                     </>
                 )}
 

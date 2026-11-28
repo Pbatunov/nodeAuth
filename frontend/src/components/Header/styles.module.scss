@@ -88,6 +88,12 @@ $focus: #718ceb;
     }
   }
 
+  // «Назад» в чате и её разделитель: на десктопе скрыты, на мобильной показываются (см. медиазапрос)
+  &__back--mobile-only,
+  &__divider--mobile-only {
+    display: none;
+  }
+
   // Логотип и название
   &__brand {
     display: inline-flex;
@@ -244,6 +250,14 @@ $focus: #718ceb;
 
     &__divider {
       height: 24px;
+    }
+
+    &__back--mobile-only {
+      display: inline-flex;
+    }
+
+    &__divider--mobile-only {
+      display: block;
     }
 
     // Назад — только стрелка, текст скрываем (кнопка остаётся с aria-label)
