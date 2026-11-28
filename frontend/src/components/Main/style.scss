@@ -1,18 +1,17 @@
 @use "../../styles/breakpoints" as *;
+@use "../../styles/variables" as *;
 
 .main {
-  padding: 20px;
-  height: calc(100vh - 60px);
+  padding: $paddingMain;
+  height: calc(100vh - $headerHeightDesktop);
 
 }
 
 @media (max-width: $bp-mobile) {
   .main {
-    padding: 100px 20px 20px;
-    //background: #ffb3b3;
-    //min-height: 100vh;
-    height: 100vh;
-    height: 100dvh;
+    padding: $paddingMain;
+
+    height: calc(100vh - $headerHeightMobile);
   }
 
 }

@@ -1,71 +1,108 @@
-import {Link, useLocation, useNavigate} from 'react-router';
-import styles from './styles.module.scss';
 import {useContext} from 'react';
+import {Link, useLocation, useNavigate} from 'react-router';
 import {AuthContext} from '../../context/AuthContext';
 import {ChatContext} from '../../context/ChatContext';
 import {postRequest} from '../../utils/post-request';
-import {API_URL} from '../../config';
-import {Avatar} from '../Avatar/Avatar';
+import {ReactComponent as ArrowLeftIcon} from './icons/arrow-left.svg';
+import {ReactComponent as ChatLogoIcon} from './icons/chat-logo.svg';
+import {ReactComponent as ChevronDownIcon} from './icons/chevron-down.svg';
+import {ReactComponent as LogoutIcon} from './icons/logout.svg';
+import {ReactComponent as SettingsIcon} from './icons/settings.svg';
+import {ReactComponent as UserAvatarIcon} from './icons/user-avatar.svg';
+import styles from './styles.module.scss';
 
-export const Header = () => {
+export const Header = ({userName = '', avatarUrl = null}) => {
     const {userData, setUserData} = useContext(AuthContext);
     const {currentChat, setCurrentChat, setChatsList, setMessagesList, setMessagesWarning} = useContext(ChatContext);
     const navigate = useNavigate();
     const {pathname} = useLocation();
+
+    // Кнопка «Назад» нужна в открытом чате и на странице профиля.
     const isProfilePage = pathname === '/profile';
+    const showBack = Boolean(currentChat) || isProfilePage;
+
+    // Чат открыт по адресу /chat/:id, поэтому возврат — это переход на главную.
+    const handleBack = () => navigate('/');
+    const handleOpenProfile = () => navigate('/profile');
+
+    const handleLogout = () => {
+        // Сессия удаляется на сервере, cookie очищается им же.
+        postRequest({url: 'users/logout', data: {}});
+        setUserData(null);
+        setChatsList(null);
+        setCurrentChat(null);
+        setMessagesList(null);
+        setMessagesWarning(null);
+        navigate('/');
+    };
 
     return (
         <header className={styles.header}>
-            <div className={styles['header__project-name']}>React Chat</div>
-            {(currentChat || isProfilePage) && (
-                <button
-                    type='button'
-                    className={styles.header__back}
-                    // Чат открыт по адресу /chat/:id, поэтому возврат — это переход на главную
-                    onClick={() => navigate('/')}
-                >
-                    ←
-                </button>
-            )}
-            {currentChat && (
-                // Открыт чат — показываем собеседника. Свой профиль (имя и аватар) — на странице профиля.
-                <div className={styles['header__user-name']}>
-                    <Avatar
-                        name={currentChat.companionName}
-                        userId={currentChat.companionId}
-                        src={currentChat.companionAvatar ? `${API_URL}${currentChat.companionAvatar}` : null}
-                        size={32}
-                    />
-                    <span>{currentChat.companionName}</span>
-                </div>
-            )}
+            <div className={styles.header__start}>
+                {showBack && (
+                    <>
+                        <button
+                            type='button'
+                            className={styles.header__back}
+                            onClick={handleBack}
+                            aria-label='Назад'
+                        >
+                            <ArrowLeftIcon className={styles.header__icon} aria-hidden='true' focusable='false'/>
+                            <span className={styles['header__back-text']}>Назад</span>
+                        </button>
+                        <span className={styles.header__divider} aria-hidden='true'/>
+                    </>
+                )}
 
-            <div className={styles.header__actions}>
-                {userData && (
+                <Link to='/' className={styles.header__brand}>
+                    <ChatLogoIcon className={styles.header__logo} aria-hidden='true' focusable='false'/>
+                    <span className={styles['header__brand-text']}>P CHAT</span>
+                </Link>
+            </div>
+
+            {userData ? (
+                <div className={styles.header__end}>
+                    <button type='button' className={styles.header__user} onClick={handleOpenProfile}>
+                        <span className={styles.header__avatar}>
+                            {avatarUrl ? (
+                                <img src={avatarUrl} alt=''/>
+                            ) : (
+                                <UserAvatarIcon aria-hidden='true' focusable='false'/>
+                            )}
+                        </span>
+                        <span className={styles['header__user-name']}>{userName}</span>
+                    </button>
+
+                    <span className={styles.header__divider} aria-hidden='true'/>
+
                     <button
                         type='button'
                         className={styles.header__settings}
+                        onClick={handleOpenProfile}
                         aria-label='Настройки профиля'
                         title='Настройки профиля'
-                        onClick={() => navigate('/profile')}
                     >
-                        ⚙
+                        <SettingsIcon className={styles.header__icon} aria-hidden='true' focusable='false'/>
                     </button>
-                )}
-                <nav className={styles.header__nav}>
-                    {!userData && <Link to='/register'>Регистрация</Link>}
-                    {!userData && <Link to='/login'>Вход</Link>}
-                    {userData && <Link to='/' onClick={() => {
-                        // Сессия удаляется на сервере, cookie очищается им же.
-                        postRequest({url: 'users/logout', data: {}});
-                        setUserData(null);
-                        setChatsList(null);
-                        setCurrentChat(null);
-                        setMessagesList(null);
-                        setMessagesWarning(null);
-                    }}>Выход</Link>}
+
+                    <span className={styles.header__divider} aria-hidden='true'/>
+
+                    <button
+                        type='button'
+                        className={styles.header__logout}
+                        onClick={handleLogout}
+                        aria-label='Выход'
+                    >
+                        <LogoutIcon className={styles.header__icon} aria-hidden='true' focusable='false'/>
+                        <span className={styles['header__logout-text']}>Выход</span>
+                    </button>
+                </div>
+            ) : (
+                <nav className={styles.header__end} aria-label='Основная навигация'>
+                    <Link to='/register' className={styles['header__guest-link']}>Регистрация</Link>
+                    <Link to='/login' className={styles['header__guest-link']}>Вход</Link>
                 </nav>
-            </div>
+            )}
         </header>
     );
 };

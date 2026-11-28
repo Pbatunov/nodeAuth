@@ -1,14 +1,15 @@
 @use "../../styles/breakpoints" as *;
+@use "../../styles/variables" as *;
 
 .message-box {
   position: relative;
   width: 100%;
-  height: calc(100vh - 80px);
+  height: calc(100vh - $headerHeightDesktop - $paddingMain);
 
   &__list {
     display: flex;
     flex-direction: column;
-    height: calc(100% - 80px);
+    height: inherit;
     overflow: auto;
     scrollbar-width: thin;
     scrollbar-color: magenta transparent;

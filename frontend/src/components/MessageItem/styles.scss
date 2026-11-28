@@ -13,6 +13,13 @@
 
   &__text {
     display: inline;
+
+    // Ссылка сохраняет цвет сообщения (свой/чужой) и подчёркивается
+    a {
+      color: inherit;
+      text-decoration: underline;
+      font-weight: bold;
+    }
   }
 
   &--own {

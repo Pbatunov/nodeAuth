@@ -11,6 +11,7 @@ import {useState, useEffect} from 'react';
 import {AuthContext} from './context/AuthContext';
 import {ChatContextProvider} from './context/ChatContext';
 import {getRequest} from './utils/get-request';
+import {API_URL} from './config';
 
 const App = () => {
     const [userData, setUserData] = useState(null);
@@ -35,7 +36,10 @@ const App = () => {
         }}>
             <ChatContextProvider user={userData}>
                 <Layout>
-                    <Header/>
+                    <Header
+                        userName={userData?.name}
+                        avatarUrl={userData?.avatar ? `${API_URL}${userData.avatar}` : null}
+                    />
                     <Main>
                         <Routes>
                             <Route path='/' element={userData ? <Chat/> : <Login/>}/>
