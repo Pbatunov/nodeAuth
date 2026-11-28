@@ -1,4 +1,4 @@
-import {Link, useNavigate} from 'react-router';
+import {Link, useLocation, useNavigate} from 'react-router';
 import styles from './styles.module.scss';
 import {useContext} from 'react';
 import {AuthContext} from '../../context/AuthContext';
@@ -6,17 +6,18 @@ import {ChatContext} from '../../context/ChatContext';
 import {postRequest} from '../../utils/post-request';
 import {API_URL} from '../../config';
 import {Avatar} from '../Avatar/Avatar';
-import {AvatarUpload} from '../AvatarUpload/AvatarUpload';
 
 export const Header = () => {
     const {userData, setUserData} = useContext(AuthContext);
     const {currentChat, setCurrentChat, setChatsList, setMessagesList, setMessagesWarning} = useContext(ChatContext);
     const navigate = useNavigate();
+    const {pathname} = useLocation();
+    const isProfilePage = pathname === '/profile';
 
     return (
         <header className={styles.header}>
             <div className={styles['header__project-name']}>React Chat</div>
-            {currentChat && (
+            {(currentChat || isProfilePage) && (
                 <button
                     type='button'
                     className={styles.header__back}
@@ -26,8 +27,8 @@ export const Header = () => {
                     ←
                 </button>
             )}
-            {currentChat ? (
-                // Открыт чат — показываем собеседника вместо себя
+            {currentChat && (
+                // Открыт чат — показываем собеседника. Свой профиль (имя и аватар) — на странице профиля.
                 <div className={styles['header__user-name']}>
                     <Avatar
                         name={currentChat.companionName}
@@ -37,26 +38,34 @@ export const Header = () => {
                     />
                     <span>{currentChat.companionName}</span>
                 </div>
-            ) : userData && (
-                <div className={styles['header__user-name']}>
-                    <AvatarUpload/>
-                    <span>{userData?.name}</span>
-                </div>
             )}
 
-            <nav className={styles.header__nav}>
-                {!userData && <Link to='/register'>Регистрация</Link>}
-                {!userData && <Link to='/login'>Вход</Link>}
-                {userData && <Link to='/' onClick={() => {
-                    // Сессия удаляется на сервере, cookie очищается им же.
-                    postRequest({url: 'users/logout', data: {}});
-                    setUserData(null);
-                    setChatsList(null);
-                    setCurrentChat(null);
-                    setMessagesList(null);
-                    setMessagesWarning(null);
-                }}>Выход</Link>}
-            </nav>
+            <div className={styles.header__actions}>
+                {userData && (
+                    <button
+                        type='button'
+                        className={styles.header__settings}
+                        aria-label='Настройки профиля'
+                        title='Настройки профиля'
+                        onClick={() => navigate('/profile')}
+                    >
+                        ⚙
+                    </button>
+                )}
+                <nav className={styles.header__nav}>
+                    {!userData && <Link to='/register'>Регистрация</Link>}
+                    {!userData && <Link to='/login'>Вход</Link>}
+                    {userData && <Link to='/' onClick={() => {
+                        // Сессия удаляется на сервере, cookie очищается им же.
+                        postRequest({url: 'users/logout', data: {}});
+                        setUserData(null);
+                        setChatsList(null);
+                        setCurrentChat(null);
+                        setMessagesList(null);
+                        setMessagesWarning(null);
+                    }}>Выход</Link>}
+                </nav>
+            </div>
         </header>
     );
 };

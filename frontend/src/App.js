@@ -5,6 +5,7 @@ import {Header} from './components/Header';
 import {Login} from './pages/Login';
 import {Chat} from './pages/Chat';
 import {Register} from './pages/Register';
+import {Profile} from './pages/Profile';
 import {Main} from './components/Main';
 import {useState, useEffect} from 'react';
 import {AuthContext} from './context/AuthContext';
@@ -41,6 +42,7 @@ const App = () => {
                             <Route path='/login' element={userData ? <Chat/> : <Login/>}/>
                             <Route path='/chat/:chatId' element={userData ? <Chat/> : <Login/>}/>
                             <Route path='/register' element={userData ? <Chat/> : <Register/>}/>
+                            <Route path='/profile' element={userData ? <Profile/> : <Login/>}/>
                         </Routes>
                     </Main>
                 </Layout>

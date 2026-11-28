@@ -9,7 +9,7 @@ import './styles.scss';
 const MAX_FILE_SIZE = 2 * 1024 * 1024;
 const ACCEPT = 'image/jpeg,image/png,image/webp';
 
-export const AvatarUpload = () => {
+export const AvatarUpload = ({size = 32}) => {
     const {userData, setUserData} = useContext(AuthContext);
     const inputRef = useRef(null);
     const [isUploading, setIsUploading] = useState(false);
@@ -55,7 +55,7 @@ export const AvatarUpload = () => {
                     name={userData.name}
                     userId={userData.id}
                     src={userData.avatar ? `${API_URL}${userData.avatar}` : null}
-                    size={32}
+                    size={size}
                 />
             </button>
             <input

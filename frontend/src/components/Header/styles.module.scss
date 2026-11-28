@@ -28,6 +28,33 @@
     display: none;
   }
 
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  &__settings {
+    background: none;
+    border: none;
+    color: #f5f5f5;
+    font-size: 1.2em;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: magenta;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid magenta;
+      outline-offset: 2px;
+    }
+  }
+
   &__nav {
     display: flex;
     gap: 15px;
@@ -69,15 +96,22 @@
       font-size: 0.9em;
     }
 
-    &__nav {
+    // Группа с кнопкой настроек и навигацией занимает зону nav, прижата вправо
+    &__actions {
       grid-area: nav;
+      justify-self: end;
+      width: auto;
+    }
+
+    &__nav {
       font-size: 0.9em;
       justify-content: center;
     }
   }
 
   .header {
-    &:has(&__user-name) {
+    // Грид с кнопкой «назад»: чат (есть собеседник) и страница профиля
+    &:has(&__back) {
       display: grid;
       grid-template-columns: 40px 1fr auto;
       grid-template-areas:
