@@ -52,10 +52,11 @@ export const Login = () => {
                     <label htmlFor='password' className='login-form__label'>
                         <input
                             className='login-form__input'
-                            type='text'
+                            type='password'
                             name='password'
                             id='password'
                             placeholder='Введите пароль'
+                            autoComplete='off'
                             onChange={(e) => {
                                 setFormData({...formData, password: e.target.value});
                             }}

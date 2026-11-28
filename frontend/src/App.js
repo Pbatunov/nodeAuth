@@ -40,7 +40,7 @@ const App = () => {
                             <Route path='/' element={userData ? <Chat/> : <Login/>}/>
                             <Route path='/login' element={userData ? <Chat/> : <Login/>}/>
                             <Route path='/chat/:chatId' element={userData ? <Chat/> : <Login/>}/>
-                            <Route path='/register' element={<Register/>}/>
+                            <Route path='/register' element={userData ? <Chat/> : <Register/>}/>
                         </Routes>
                     </Main>
                 </Layout>

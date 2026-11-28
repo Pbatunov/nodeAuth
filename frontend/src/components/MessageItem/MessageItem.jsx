@@ -1,6 +1,6 @@
 import './styles.scss';
 
-// Дата и время сообщения: «22.11.2026, 14:05».
+// Время сообщения: 14:05».
 const formatDate = (date) => {
     if (!date) {
         return '';

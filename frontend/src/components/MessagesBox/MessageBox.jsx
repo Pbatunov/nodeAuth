@@ -72,7 +72,10 @@ export const MessageBox = () => {
                                 key={emoji}
                                 type='button'
                                 className='message-box__emoji'
-                                onClick={() => setCurrentMessageText((prev) => prev + emoji)}
+                                onClick={() => {
+                                    setCurrentMessageText((prev) => prev + emoji);
+                                    inputRef.current.focus();
+                                }}
                             >
                                 {emoji}
                             </button>
@@ -92,6 +95,9 @@ export const MessageBox = () => {
 
                         const {value} = event.target;
                         setCurrentMessageText(value);
+                        console.log(2);
+                        console.log(inputRef.current.focusGroup);
+                        console.log(inputRef.current.focusGroupStart);
                     }}
                 />
 

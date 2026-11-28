@@ -60,9 +60,10 @@ export const Register = () => {
                     <label htmlFor='password' className='register-form__label'>
                         <input
                             className='register-form__input'
-                            type='text'
+                            type='password'
                             name='password'
                             id='password'
+                            autoComplete='off'
                             placeholder='Введите пароль'
                             onChange={(e) => {
                                 setFormData({...formData, password: e.target.value});
