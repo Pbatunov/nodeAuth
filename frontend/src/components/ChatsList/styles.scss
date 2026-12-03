@@ -1,7 +1,6 @@
 @use "../../styles/breakpoints" as *;
 
 .chats-list {
-    width: 30%;
     min-width: 330px;
     border-right: 1px solid magenta;
     padding-right: 15px;
@@ -25,7 +24,6 @@
     bottom: 0;
     min-width: 100%;
     max-width: 100%;
-    //min-height: 100%;
     padding-right: unset;
     border-right: none;
   }

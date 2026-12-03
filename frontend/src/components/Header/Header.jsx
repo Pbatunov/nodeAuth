@@ -3,15 +3,15 @@ import {Link, useLocation, useNavigate} from 'react-router';
 import {AuthContext} from '../../context/AuthContext';
 import {ChatContext} from '../../context/ChatContext';
 import {postRequest} from '../../utils/post-request';
+import {API_URL} from '../../config';
+import {Avatar} from '../Avatar/Avatar';
 import {ReactComponent as ArrowLeftIcon} from './icons/arrow-left.svg';
 import {ReactComponent as ChatLogoIcon} from './icons/chat-logo.svg';
-import {ReactComponent as ChevronDownIcon} from './icons/chevron-down.svg';
 import {ReactComponent as LogoutIcon} from './icons/logout.svg';
 import {ReactComponent as SettingsIcon} from './icons/settings.svg';
-import {ReactComponent as UserAvatarIcon} from './icons/user-avatar.svg';
 import styles from './styles.module.scss';
 
-export const Header = ({userName = '', avatarUrl = null}) => {
+export const Header = () => {
     const {userData, setUserData} = useContext(AuthContext);
     const {currentChat, setCurrentChat, setChatsList, setMessagesList, setMessagesWarning} = useContext(ChatContext);
     const navigate = useNavigate();
@@ -64,24 +64,28 @@ export const Header = ({userName = '', avatarUrl = null}) => {
 
                 <Link to='/' className={styles.header__brand}>
                     <ChatLogoIcon className={styles.header__logo} aria-hidden='true' focusable='false'/>
-                    <span className={styles['header__brand-text']}>P CHAT</span>
+                    <span className={styles['header__brand-text']}>P-TALK</span>
                 </Link>
             </div>
 
             {userData ? (
                 <div className={styles.header__end}>
-                    <button type='button' className={styles.header__user} onClick={handleOpenProfile}>
-                        <span className={styles.header__avatar}>
-                            {avatarUrl ? (
-                                <img src={avatarUrl} alt=''/>
-                            ) : (
-                                <UserAvatarIcon aria-hidden='true' focusable='false'/>
-                            )}
-                        </span>
-                        <span className={styles['header__user-name']}>{userName}</span>
-                    </button>
+                    {currentChat && (
+                        // Открыт чат — показываем собеседника. Свой профиль в шапке не выводится.
+                        <>
+                            <div className={styles.header__companion}>
+                                <Avatar
+                                    name={currentChat.companionName}
+                                    userId={currentChat.companionId}
+                                    src={currentChat.companionAvatar ? `${API_URL}${currentChat.companionAvatar}` : null}
+                                    size={40}
+                                />
+                                <span className={styles['header__companion-name']}>{currentChat.companionName}</span>
+                            </div>
 
-                    <span className={styles.header__divider} aria-hidden='true'/>
+                            <span className={styles.header__divider} aria-hidden='true'/>
+                        </>
+                    )}
 
                     <button
                         type='button'

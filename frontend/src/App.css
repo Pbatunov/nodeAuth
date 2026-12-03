@@ -5,6 +5,10 @@
     font-family: sans-serif;
 }
 
+html, body {
+    height: 100dvh
+}
+
 a {
     text-decoration: none;
     color: unset;

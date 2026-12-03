@@ -3,7 +3,7 @@
 
 .main {
   padding: $paddingMain;
-  height: calc(100vh - $headerHeightDesktop);
+  height: calc(100dvh - $headerHeightDesktop);
 
 }
 
@@ -11,7 +11,7 @@
   .main {
     padding: $paddingMain;
 
-    height: calc(100vh - $headerHeightMobile);
+    height: calc(100dvh - $headerHeightMobile);
   }
 
 }

@@ -1,5 +1,5 @@
 import './styles.scss';
-import {useContext, useRef, useState, useEffect} from 'react';
+import {useContext, useRef, useState, useEffect, useLayoutEffect} from 'react';
 import {ChatContext} from '../../context/ChatContext';
 import {AuthContext} from '../../context/AuthContext';
 import {ReactComponent as SendIcon} from './images/send-icon.svg';
@@ -30,6 +30,28 @@ export const MessageBox = () => {
             emojiPanelRef.current?.focus();
         }
     }, [isEmojiPanelOpen]);
+
+    // Авто-высота textarea: сбрасываем высоту и выставляем по scrollHeight (ограничение max-height — в CSS)
+    useLayoutEffect(() => {
+        const textarea = inputRef.current;
+        if (!textarea) {
+            return;
+        }
+        textarea.style.height = 'auto';
+        textarea.style.height = `${textarea.scrollHeight}px`;
+    }, [currentMessageText]);
+
+    const sendMessage = (event) => {
+        createMessage({
+            event,
+            chatId: currentChat.id,
+            senderId,
+            message: currentMessageText,
+        });
+
+        setCurrentMessageText('');
+        setIsEmojiPanelOpen(false);
+    };
 
     if (!messagesList && !messagesWarning) {
         return null;
@@ -83,9 +105,9 @@ export const MessageBox = () => {
                     </div>
                 }
 
-                <input
+                <textarea
                     ref={inputRef}
-                    type='text'
+                    rows={1}
                     id='text'
                     className='message-box__input'
                     autoComplete='off'
@@ -95,9 +117,13 @@ export const MessageBox = () => {
 
                         const {value} = event.target;
                         setCurrentMessageText(value);
-                        console.log(2);
-                        console.log(inputRef.current.focusGroup);
-                        console.log(inputRef.current.focusGroupStart);
+                    }}
+                    // Enter — отправка, Shift+Enter — перенос строки; во время ввода IME Enter не отправляет
+                    onKeyDown={(event) => {
+                        if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                            event.preventDefault();
+                            sendMessage(event);
+                        }
                     }}
                 />
 
@@ -115,17 +141,7 @@ export const MessageBox = () => {
                 <button
                     type='submit'
                     className='message-box__send'
-                    onClick={(event) => {
-                        createMessage({
-                            event,
-                            chatId: currentChat.id,
-                            senderId,
-                            message: currentMessageText,
-                        });
-
-                        setCurrentMessageText('');
-                        setIsEmojiPanelOpen(false);
-                    }}
+                    onClick={sendMessage}
                 >
                     <SendIcon/>
                 </button>

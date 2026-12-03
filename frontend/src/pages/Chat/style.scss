@@ -7,13 +7,12 @@
   display: flex;
   justify-content: space-between;
   column-gap: 30px;
-  height: calc(100vh - 120px);
+  height: calc(100dvh - 104px);
   max-height: 100%;
 }
 
 @media (max-width: $bp-mobile) {
   .chat-page {
-    height: calc(100vh - 120px);
-    height: calc(100dvh - 120px);
+    height: calc(100dvh - 104px);
   }
 }
