@@ -56,7 +56,7 @@ export const NewChat = ({onClose}) => {
                 <input
                     type='text'
                     className='new-chat__search'
-                    placeholder='Поиск пользователя (по nickname)'
+                    placeholder='Поиск пользователя (по login)'
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
                 />
