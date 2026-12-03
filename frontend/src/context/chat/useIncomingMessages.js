@@ -1,5 +1,6 @@
 import {useEffect} from 'react';
 import {getRequest} from '../../utils/get-request';
+import {requestNotificationPermission, showMessageNotification} from '../../utils/notify';
 
 // Входящие события сокета: новое сообщение и удаление чата собеседником.
 export const useIncomingMessages = ({
@@ -13,6 +14,13 @@ export const useIncomingMessages = ({
     incrementUnread,
     clearOpenChat,
 }) => {
+    // Просим разрешение на уведомления после входа (браузер покажет запрос один раз).
+    useEffect(() => {
+        if (user) {
+            requestNotificationPermission();
+        }
+    }, [user]);
+
     useEffect(() => {
         if (!socket) {
             return;
@@ -36,6 +44,22 @@ export const useIncomingMessages = ({
                     if (Array.isArray(list)) {
                         setChatsList(list);
                     }
+                });
+            }
+
+            // Уведомление, если чат не открыт или пользователь сейчас не смотрит на вкладку.
+            const isChatVisible = message.chatId === currentChat?.id
+                && !document.hidden
+                && document.hasFocus();
+
+            if (!isChatVisible) {
+                const companionName = chatsList?.find((chat) => chat.id === message.chatId)?.companionName;
+
+                showMessageNotification({
+                    title: companionName || 'Новое сообщение',
+                    body: message.message,
+                    tag: `chat-${message.chatId}`,
+                    onClick: () => window.focus(),
                 });
             }
 
