@@ -2,6 +2,8 @@ require('dotenv').config();
 const express = require('express');
 const {Server} = require('socket.io');
 const app = express();
+// За reverse proxy (nginx с HTTPS) доверяем X-Forwarded-Proto, чтобы secure-cookie работали.
+app.set('trust proxy', 1);
 const session = require('express-session');
 const crypto = require('crypto');
 const path = require('path');
@@ -39,7 +41,8 @@ const sessionMiddleware = session({
     cookie: {
         httpOnly: true,
         sameSite: 'lax',
-        secure: false, // HTTPS пока не используется
+        // true только при доступе по HTTPS (на сервере). Локально по http cookie должна оставаться без secure.
+        secure: process.env.COOKIE_SECURE === 'true',
         maxAge: 1000 * 60 * 60 * 24 * 7,
     },
 });
