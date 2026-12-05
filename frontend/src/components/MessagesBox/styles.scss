@@ -26,7 +26,6 @@
     width: 100%;
     display: flex;
     align-items: flex-end;
-    min-height: $messageInputHeight;
     gap: 20px;
     background: #FFFFFF;
     border-radius: 15px;
@@ -37,7 +36,6 @@
     display: block;
     box-sizing: border-box;
     min-width: 0;
-    max-height: 160px;
     overflow-y: auto;
     resize: none;
     font-family: inherit;

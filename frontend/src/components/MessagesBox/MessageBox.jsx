@@ -17,10 +17,10 @@ export const MessageBox = () => {
     const emojiPanelRef = useRef(null);
     const {id: senderId} = userData;
 
-
     useEffect(() => {
         if (messagesListRef?.current) {
-            messagesListRef.current.scrollTo(0, 9999999);
+            const listScrollHeight = messagesListRef.current.scrollHeight;
+            messagesListRef.current.scrollTo(0, listScrollHeight);
         }
     });
 
@@ -37,6 +37,7 @@ export const MessageBox = () => {
         if (!textarea) {
             return;
         }
+
         textarea.style.height = 'auto';
         textarea.style.height = `${textarea.scrollHeight}px`;
     }, [currentMessageText]);
