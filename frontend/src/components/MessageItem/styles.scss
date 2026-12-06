@@ -1,5 +1,6 @@
 .message-item {
-  background: magenta;
+  background: var(--c-bubble-other-bg);
+  color: var(--c-bubble-other-text);
   padding: 10px;
   border-radius: 16px;
   width: fit-content;
@@ -24,8 +25,8 @@
 
   &--own {
     align-self: end;
-    background: #FFFFFF;
-    color: magenta;
+    background: var(--c-bubble-own-bg);
+    color: var(--c-bubble-own-text);
   }
 
   &__meta {

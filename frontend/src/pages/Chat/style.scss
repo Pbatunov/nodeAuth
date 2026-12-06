@@ -1,12 +1,12 @@
 @use "../../styles/breakpoints" as *;
+@use "../../styles/variables" as *;
 
 .chat-page {
   position: relative;
   font-size: 1.2em;
-  color: white;
+  color: var(--c-text);
   display: flex;
   justify-content: space-between;
-  column-gap: 30px;
   height: calc(100dvh - 104px);
   max-height: 100%;
 }

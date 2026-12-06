@@ -1,0 +1,83 @@
+// Цветовые токены приложения. Тёмная тема — значения по умолчанию (:root),
+// светлая — переопределение под атрибутом data-theme на <html> (его выставляет ThemeContext).
+// Компоненты берут цвета только из этих переменных, не из HEX-кодов.
+
+:root {
+  color-scheme: dark;
+
+  --c-bg: #000000;               // фон приложения
+  --c-wallpaper: #000000;        // фон области сообщений
+  --c-header-bg: #222222;        // шапка
+  --c-text: #f5f5f5;             // основной текст
+  --c-text-muted: #d3d3d3;       // второстепенный текст (превью сообщения и т. п.)
+  --c-border: #555555;           // линии шапки и разделители
+  --c-list-divider: #ff00ff;     // линия справа от списка чатов
+  --c-surface: #000000;          // фон круглых и кнопок в шапке
+  --c-surface-hover: #111111;    // фон тех же кнопок при наведении
+  --c-accent: #ff00ff;           // бренд, рамки и скроллбар
+  --c-focus: #718ceb;            // фокус с клавиатуры
+  --c-active-bg: #008b8b;        // выбранный чат
+  --c-active-text: #ffffff;
+  --c-hover-bg: #5f9ea0;         // наведение на чат
+  --c-menu-hover: rgba(255, 255, 255, .2); // наведение на «⋮»
+  --c-bubble-own-bg: #ffffff;    // свои сообщения
+  --c-bubble-own-text: #ff00ff;
+  --c-bubble-other-bg: #ff00ff;  // сообщения собеседника
+  --c-bubble-other-text: #ffffff;
+  --c-composer-bg: #ffffff;      // поле ввода
+  --c-composer-text: #8b008b;
+  --c-composer-border: transparent;
+  --c-emoji-bg: #111111;
+  --c-panel-bg: #2a2a2a;         // карточка профиля
+  --c-badge-bg: #666666;         // счётчик непрочитанных
+  --c-field-border: #f6f6f6;     // поля входа и регистрации
+  --c-field-focus: #90ee90;
+  --c-submit-bg: #9d169d;
+  --c-submit-hover: #ff00ff;
+  --c-danger: #d92d20;           // кнопка «Выход»
+  --c-error: #ff0000;
+  --c-error-soft: #ffb3b3;       // ошибки внутри панели поиска
+  --c-success: #adff2f;
+  --c-login-text: #b3e0e0;       // логин собеседника в поиске
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  // Светлая тема в духе Telegram: белая шапка и список, голубоватый фон переписки
+  // и голубые плашки. Тёмный текст.
+  --c-bg: #f5f5f5;
+  --c-wallpaper: #e7eef5;
+  --c-header-bg: #f5f5f5;
+  --c-text: #1f2937;
+  --c-text-muted: #6b7785;
+  --c-border: #dce3ea;
+  --c-list-divider: #dce3ea;
+  --c-surface: #f1f5f9;
+  --c-surface-hover: #e3ebf3;
+  --c-accent: #3390ec;
+  --c-focus: #3390ec;
+  --c-active-bg: #d6e9fc;
+  --c-active-text: #1f2937;
+  --c-hover-bg: #edf4fb;
+  --c-menu-hover: rgba(31, 41, 55, .08);
+  --c-bubble-own-bg: #d4e8fd;
+  --c-bubble-own-text: #1f2937;
+  --c-bubble-other-bg: #f5f5f5;
+  --c-bubble-other-text: #1f2937;
+  --c-composer-bg: #f5f5f5;
+  --c-composer-text: #1f2937;
+  --c-composer-border: #dce3ea;
+  --c-emoji-bg: #f5f5f5;
+  --c-panel-bg: #f5f5f5;
+  --c-badge-bg: #3390ec;
+  --c-field-border: #c9d2dc;
+  --c-field-focus: #3390ec;
+  --c-submit-bg: #3390ec;
+  --c-submit-hover: #2b7fd6;
+  --c-danger: #d92d20;
+  --c-error: #d32f2f;
+  --c-error-soft: #c62828;
+  --c-success: #2e7d32;
+  --c-login-text: #6b7785;
+}

@@ -25,21 +25,21 @@
             font-size: 20px;
             width: 100%;
             border: none;
-            border-bottom: 1px solid #f6f6f6;
+            border-bottom: 1px solid var(--c-field-border);
             padding: 10px 0;
             background-color: transparent;
             text-align: center;
-            color: #FFF;
+            color: var(--c-text);
 
             &:focus {
                 background-color: transparent !important;
                 border: none;
                 outline: none;
-                border-bottom: 1px solid lightgreen;
-                color: lightgreen;
+                border-bottom: 1px solid var(--c-field-focus);
+                color: var(--c-field-focus);
 
                 &::placeholder {
-                    color: lightgreen;
+                    color: var(--c-field-focus);
                 }
             }
 
@@ -58,10 +58,10 @@
             align-items: center;
             padding: 0;
             outline: none;
-            border: 1px solid black;
+            border: none;
             border-radius: 8px;
             height: 40px;
-            background: #9d169d;
+            background: var(--c-submit-bg);
             color: #FFF;
             cursor: pointer;
             width: 100%;
@@ -69,7 +69,7 @@
 
             @media (hover: hover) and (pointer: fine) {
                 &:hover {
-                    background: magenta;
+                    background: var(--c-submit-hover);
                 }
             }
         }
@@ -79,12 +79,12 @@
             align-self: flex-end;
             justify-content: center;
             font-size: 18px;
-            color: red;
+            color: var(--c-error);
             min-height: 18px;
             width: 100%;
 
             &.success {
-                color: greenyellow;
+                color: var(--c-success);
             }
 
         }

@@ -2,6 +2,7 @@ import {useContext} from 'react';
 import {Link, useLocation, useNavigate} from 'react-router';
 import {AuthContext} from '../../context/AuthContext';
 import {ChatContext} from '../../context/ChatContext';
+import {ThemeContext} from '../../context/ThemeContext';
 import {postRequest} from '../../utils/post-request';
 import {API_URL} from '../../config';
 import {Avatar} from '../Avatar/Avatar';
@@ -9,11 +10,14 @@ import {ReactComponent as ArrowLeftIcon} from './icons/arrow-left.svg';
 import {ReactComponent as ChatLogoIcon} from './icons/chat-logo.svg';
 import {ReactComponent as LogoutIcon} from './icons/logout.svg';
 import {ReactComponent as SettingsIcon} from './icons/settings.svg';
+import {ReactComponent as ThemeSunIcon} from './icons/theme-sun.svg';
+import {ReactComponent as ThemeMoonIcon} from './icons/theme-moon.svg';
 import styles from './styles.module.scss';
 
 export const Header = () => {
     const {userData, setUserData} = useContext(AuthContext);
     const {currentChat, setCurrentChat, setChatsList, setMessagesList, setMessagesWarning} = useContext(ChatContext);
+    const {theme, toggleTheme} = useContext(ThemeContext);
     const navigate = useNavigate();
     const {pathname} = useLocation();
 
@@ -68,53 +72,69 @@ export const Header = () => {
                 </Link>
             </div>
 
-            {userData ? (
-                <div className={styles.header__end}>
-                    {currentChat && (
-                        // Открыт чат — показываем собеседника. Свой профиль в шапке не выводится.
-                        <>
-                            <div className={styles.header__companion}>
-                                <Avatar
-                                    name={currentChat.companionName}
-                                    userId={currentChat.companionId}
-                                    src={currentChat.companionAvatar ? `${API_URL}${currentChat.companionAvatar}` : null}
-                                    size={40}
-                                />
-                                <span className={styles['header__companion-name']}>{currentChat.companionName}</span>
-                            </div>
+            <div className={styles.header__end}>
+                {userData && currentChat && (
+                    // Открыт чат — показываем собеседника. Свой профиль в шапке не выводится.
+                    <>
+                        <div className={styles.header__companion}>
+                            <Avatar
+                                name={currentChat.companionName}
+                                userId={currentChat.companionId}
+                                src={currentChat.companionAvatar ? `${API_URL}${currentChat.companionAvatar}` : null}
+                                size={40}
+                            />
+                            <span className={styles['header__companion-name']}>{currentChat.companionName}</span>
+                        </div>
 
-                            <span className={styles.header__divider} aria-hidden='true'/>
-                        </>
-                    )}
+                        <span className={styles.header__divider} aria-hidden='true'/>
+                    </>
+                )}
 
-                    <button
-                        type='button'
-                        className={styles.header__settings}
-                        onClick={handleOpenProfile}
-                        aria-label='Настройки профиля'
-                        title='Настройки профиля'
-                    >
-                        <SettingsIcon className={styles.header__icon} aria-hidden='true' focusable='false'/>
-                    </button>
+                <button
+                    type='button'
+                    className={styles.header__theme}
+                    onClick={toggleTheme}
+                    aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}
+                    title={theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
+                >
+                    {theme === 'dark'
+                        ? <ThemeSunIcon className={styles.header__icon} aria-hidden='true' focusable='false'/>
+                        : <ThemeMoonIcon className={styles.header__icon} aria-hidden='true' focusable='false'/>}
+                </button>
 
-                    <span className={styles.header__divider} aria-hidden='true'/>
+                {userData ? (
+                    <>
+                        <span className={styles.header__divider} aria-hidden='true'/>
 
-                    <button
-                        type='button'
-                        className={styles.header__logout}
-                        onClick={handleLogout}
-                        aria-label='Выход'
-                    >
-                        <LogoutIcon className={styles.header__icon} aria-hidden='true' focusable='false'/>
-                        <span className={styles['header__logout-text']}>Выход</span>
-                    </button>
-                </div>
-            ) : (
-                <nav className={styles.header__end} aria-label='Основная навигация'>
-                    <Link to='/register' className={styles['header__guest-link']}>Регистрация</Link>
-                    <Link to='/login' className={styles['header__guest-link']}>Вход</Link>
-                </nav>
-            )}
+                        <button
+                            type='button'
+                            className={styles.header__settings}
+                            onClick={handleOpenProfile}
+                            aria-label='Настройки профиля'
+                            title='Настройки профиля'
+                        >
+                            <SettingsIcon className={styles.header__icon} aria-hidden='true' focusable='false'/>
+                        </button>
+
+                        <span className={styles.header__divider} aria-hidden='true'/>
+
+                        <button
+                            type='button'
+                            className={styles.header__logout}
+                            onClick={handleLogout}
+                            aria-label='Выход'
+                        >
+                            <LogoutIcon className={styles.header__icon} aria-hidden='true' focusable='false'/>
+                            <span className={styles['header__logout-text']}>Выход</span>
+                        </button>
+                    </>
+                ) : (
+                    <nav className={styles.header__nav} aria-label='Основная навигация'>
+                        <Link to='/register' className={styles['header__guest-link']}>Регистрация</Link>
+                        <Link to='/login' className={styles['header__guest-link']}>Вход</Link>
+                    </nav>
+                )}
+            </div>
         </header>
     );
 };

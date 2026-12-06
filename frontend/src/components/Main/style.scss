@@ -2,16 +2,19 @@
 @use "../../styles/variables" as *;
 
 .main {
-  padding: $paddingMain;
+  padding: $offsetMain;
   height: calc(100dvh - $headerHeightDesktop);
-
+  background-color: var(--c-wallpaper);
 }
 
 @media (max-width: $bp-mobile) {
   .main {
-    padding: $paddingMain;
-
+    padding: $offsetMain;
     height: calc(100dvh - $headerHeightMobile);
+
+    &:has(.message-box--open) {
+      background-color: var(--c-wallpaper);
+    }
   }
 
 }

@@ -1,14 +1,6 @@
 @use "../../styles/breakpoints" as *;
 @use "../../styles/variables" as *;
 
-$text: #f5f5f5;
-$muted: #6b7280;
-$line: #555;
-$surface: #000;
-$red: #d92d20;
-$surface-hover: #111;
-$focus: #718ceb;
-
 .header {
   position: relative;
   display: flex;
@@ -17,9 +9,9 @@ $focus: #718ceb;
   gap: 16px;
   height: $headerHeightDesktop;
   padding: 0 24px;
-  background-color: #222;
-  border-bottom: 1px solid $line;
-  color: $text;
+  background-color: var(--c-header-bg);
+  border-bottom: 1px solid var(--c-border);
+  color: var(--c-text);
   font-size: 16px;
 
   // Глобальный стиль App.css задаёт кнопкам width: 100%, здесь возвращаем размер по содержимому
@@ -28,7 +20,8 @@ $focus: #718ceb;
   }
 
   &__start,
-  &__end {
+  &__end,
+  &__nav {
     display: flex;
     align-items: center;
     gap: 16px;
@@ -43,7 +36,7 @@ $focus: #718ceb;
     flex-shrink: 0;
     width: 1px;
     height: 32px;
-    background-color: $line;
+    background-color: var(--c-border);
   }
 
   &__icon {
@@ -55,6 +48,7 @@ $focus: #718ceb;
   // Общая база для интерактивных элементов: без рамок, с фокусом
   &__back,
   &__settings,
+  &__theme,
   &__logout,
   &__brand {
     cursor: pointer;
@@ -63,7 +57,7 @@ $focus: #718ceb;
     text-decoration: none;
 
     &:focus-visible {
-      outline: 2px solid $focus;
+      outline: 2px solid var(--c-focus);
       outline-offset: 2px;
     }
   }
@@ -77,12 +71,12 @@ $focus: #718ceb;
     height: 44px;
     padding: 0 16px 0 12px;
     border-radius: 12px;
-    background-color: $surface;
+    background-color: var(--c-surface);
     font-weight: 500;
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
-        background-color: $surface-hover;
+        background-color: var(--c-surface-hover);
       }
     }
   }
@@ -100,7 +94,7 @@ $focus: #718ceb;
     gap: 10px;
     min-width: 0;
     border-radius: 8px;
-    color: magenta;
+    color: var(--c-accent);
   }
 
   &__logo {
@@ -136,8 +130,9 @@ $focus: #718ceb;
     font-weight: 600;
   }
 
-  // Настройки: нейтральная круглая кнопка без яркого фона
-  button.header__settings {
+  // Настройки и смена темы: нейтральные круглые кнопки без яркого фона
+  button.header__settings,
+  button.header__theme {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -145,11 +140,11 @@ $focus: #718ceb;
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background-color: $surface;
+      background-color: var(--c-surface);
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
-          background-color: $surface-hover;
+          background-color: var(--c-surface-hover);
         }
       }
     }
@@ -162,15 +157,15 @@ $focus: #718ceb;
     flex-shrink: 0;
     height: 44px;
     padding: 0 16px;
-    border: 1px solid $red;
+    border: 1px solid var(--c-danger);
     border-radius: 12px;
-    background-color: $surface;
-    color: $red;
+    background-color: var(--c-surface);
+    color: var(--c-danger);
     font-weight: 500;
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
-        background-color: $surface-hover;
+        background-color: var(--c-surface-hover);
       }
     }
   }
@@ -178,17 +173,17 @@ $focus: #718ceb;
   // Гостевые ссылки (до входа в аккаунт)
   &__guest-link {
     padding: 8px 4px;
-    color: $text;
+    color: var(--c-text);
     font-weight: 500;
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
-        color: $focus;
+        color: var(--c-focus);
       }
     }
 
     &:focus-visible {
-      outline: 2px solid $focus;
+      outline: 2px solid var(--c-focus);
       outline-offset: 2px;
     }
   }
@@ -201,7 +196,8 @@ $focus: #718ceb;
     padding: 0 16px;
 
     &__start,
-    &__end {
+    &__end,
+    &__nav {
       gap: 12px;
     }
 
@@ -215,12 +211,13 @@ $focus: #718ceb;
 @media (max-width: $bp-mobile) {
   .header {
     height: 64px;
-    padding: 0 $paddingMain;
+    padding: 0 $offsetMain;
     gap: 8px;
     z-index: 99;
 
     &__start,
-    &__end {
+    &__end,
+    &__nav {
       gap: 8px;
     }
 
@@ -248,7 +245,8 @@ $focus: #718ceb;
       display: none;
     }
 
-    button.header__settings {
+    button.header__settings,
+    button.header__theme {
       width: 32px;
       height: 32px;
     }

@@ -4,7 +4,7 @@
   row-gap: 10px;
   margin-bottom: 15px;
   padding: 10px;
-  border: 1px solid magenta;
+  border: 1px solid var(--c-accent);
   border-radius: 8px;
   font-size: 0.9em;
 
@@ -25,14 +25,14 @@
     padding: 6px 10px;
     border: none;
     border-radius: 6px;
-    background-color: magenta;
-    color: white;
+    background-color: var(--c-accent);
+    color: #ffffff;
     cursor: pointer;
     width: auto;
   }
 
   &__login {
-    color: #b3e0e0;
+    color: var(--c-login-text);
     font-size: 0.85em;
   }
 
@@ -43,7 +43,7 @@
     max-height: 200px;
     overflow: auto;
     scrollbar-width: thin;
-    scrollbar-color: magenta transparent;
+    scrollbar-color: var(--c-accent) transparent;
   }
 
   &__user {
@@ -51,17 +51,17 @@
     border: none;
     border-radius: 6px;
     background: transparent;
-    color: white;
+    color: var(--c-text);
     text-align: left;
     cursor: pointer;
 
     &:hover {
-      background-color: darkcyan;
+      background-color: var(--c-active-bg);
     }
   }
 
   &__empty,
   &__message {
-    color: #ffb3b3;
+    color: var(--c-error-soft);
   }
 }

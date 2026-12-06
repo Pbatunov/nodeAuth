@@ -1,18 +1,23 @@
 @use "../../styles/breakpoints" as *;
+@use "../../styles/variables" as *;
 
 .chats-list {
-    min-width: 330px;
-    border-right: 1px solid magenta;
-    padding-right: 15px;
+  min-width: 330px;
+  border-right: 1px solid var(--c-list-divider);
+  background-color: var(--c-bg);
+  padding: $offsetMain;
+  margin: -$offsetMain;
+  margin-right: unset;
+  overflow: auto;
 
   &__new-chat {
     width: 100%;
     margin-bottom: 15px;
     padding: 8px;
-    border: 1px dashed magenta;
+    border: 1px dashed var(--c-accent);
     border-radius: 8px;
     background: transparent;
-    color: white;
+    color: var(--c-text);
     font-size: 0.9em;
     cursor: pointer;
   }
@@ -20,11 +25,18 @@
 
 @media (max-width: $bp-mobile) {
   .chats-list {
-    top: 0;
-    bottom: 0;
+    inset: 0;
+    position: absolute;
     min-width: 100%;
-    max-width: 100%;
-    padding-right: unset;
     border-right: none;
+    background-color: var(--c-bg);
+    margin-right: -20px;
+
+  }
+
+  .main:has(.message-box--open) {
+    .chats-list {
+      display: none;
+    }
   }
 }
