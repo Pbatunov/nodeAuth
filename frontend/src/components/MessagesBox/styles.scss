@@ -61,6 +61,34 @@
     }
   }
 
+  // Группа сообщений одного дня: плашка с датой и сообщения
+  &__group {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+
+    & + & {
+      margin-top: $offsetMain;
+    }
+  }
+
+  // Плашка залипает на 20px от верха области сообщений, пока её группа видна
+  &__date {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    align-self: center;
+    flex-shrink: 0;
+    margin-bottom: $offsetMain;
+    padding: 4px 12px;
+    border-radius: 12px;
+    background: var(--c-date-badge-bg);
+    color: var(--c-date-badge-text);
+    font-size: 14px;
+    line-height: 1.3;
+    user-select: none;
+  }
+
   &__warning {
     display: flex;
     justify-content: center;

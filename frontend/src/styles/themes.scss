@@ -39,6 +39,8 @@
   --c-error-soft: #ffb3b3;       // ошибки внутри панели поиска
   --c-success: #adff2f;
   --c-login-text: #b3e0e0;       // логин собеседника в поиске
+  --c-date-badge-bg: rgba(255, 255, 255, .1); // плашка с датой в переписке
+  --c-date-badge-text: #f5f5f5;
 }
 
 :root[data-theme='light'] {
@@ -80,4 +82,6 @@
   --c-error-soft: #c62828;
   --c-success: #2e7d32;
   --c-login-text: #6b7785;
+  --c-date-badge-bg: #c5d5e450;   // плашка с датой в переписке
+  --c-date-badge-text: #1f2937;
 }
