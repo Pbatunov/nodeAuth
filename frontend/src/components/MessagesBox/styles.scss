@@ -87,6 +87,19 @@
     font-size: 14px;
     line-height: 1.3;
     user-select: none;
+    transition: opacity 0.3s ease;
+
+    // Залипшая плашка скрыта, пока список не прокручивают
+    &.is-stuck {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  // Во время прокрутки залипшая плашка снова видна (класс снимается через 3 секунды без скролла)
+  &__list.is-scrolling .message-box__date.is-stuck {
+    opacity: 1;
+    pointer-events: auto;
   }
 
   &__warning {

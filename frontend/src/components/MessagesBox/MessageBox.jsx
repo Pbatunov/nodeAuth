@@ -5,6 +5,8 @@ import {AuthContext} from '../../context/AuthContext';
 import {ReactComponent as SendIcon} from './images/send-icon.svg';
 import {MessageItem} from '../MessageItem';
 import {groupMessagesByDay} from '../../utils/message-date';
+import {useStuckDates} from '../../hooks/useStuckDates';
+import {MESSAGE_BOX_ROLES as ROLES} from '../../constants/message-box';
 
 const EMOJIS = ['😀', '😂', '😍', '😎', '🥰', '😢', '😡', '👍', '👎', '🙏', '🔥', '🎉', '❤️', '😉', '🤔', '😴', '👋', '💯'];
 
@@ -43,6 +45,9 @@ export const MessageBox = () => {
         textarea.style.height = `${textarea.scrollHeight}px`;
     }, [currentMessageText]);
 
+    // Плашки дат: залипшая плашка прячется после прокрутки, см. useStuckDates
+    useStuckDates(messagesListRef, messagesList);
+
     const sendMessage = (event) => {
         createMessage({
             event,
@@ -63,13 +68,13 @@ export const MessageBox = () => {
 
     return (
         <div className={`message-box ${currentChat ? 'message-box--open' : ''}`}>
-            <div className='message-box__list' ref={messagesListRef}>
+            <div className='message-box__list' data-role={ROLES.LIST} ref={messagesListRef}>
                 {!messagesList?.length ?
                     <div className='message-box__warning'>{messagesWarning}</div> :
                     groupedMessages.map((group) => (
                         // Плашка залипает внутри своей группы: при прокрутке её сменяет плашка следующего дня
-                        <div key={group.key} className='message-box__group'>
-                            {group.label && <div className='message-box__date'>{group.label}</div>}
+                        <div key={group.key} className='message-box__group' data-role={ROLES.GROUP}>
+                            {group.label && <div className='message-box__date' data-role={ROLES.DATE}>{group.label}</div>}
                             {group.messages.map((item) => (
                                 <MessageItem
                                     key={item.id}
